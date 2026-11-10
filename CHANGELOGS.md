@@ -8,6 +8,7 @@ SEEKER
   - Gave modules the MODULE hint.
   - Set plague faction as hostile to player by default.
   - Fix some typos
+  - Removed bounty deadlines
 
 0.66
   - Recompiled with Nexerelin to fix some issues, for example, the "A Knight's Tale" Voulge custom start will no longer crash.
