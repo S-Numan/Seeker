@@ -1,7 +1,8 @@
 SEEKER
 0.67
+  - Compiled for 0.98.5a
   - Finally fix that extremely hard to diagnose invincibility issue on boss warp in.
-  - Completely rewrite the boss warp in targetting and location grabbing logic.
+  - Completely rewrite the boss warp in targetting and location grabbing logic, bosses will now choose the warp in destination closer to allies.
   - Prevent plague fleets from retreating, ever.
   - Fix incorrect captain rank on the 'SKR_siegfried' bounty.
   - Mark more things with codex_unlockable
