@@ -3,18 +3,13 @@ package data.scripts;
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.PluginPick;
-import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CampaignPlugin;
-import com.fs.starfarer.api.campaign.RepLevel;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
-import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.MissileAIPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import static data.campaign.ids.SKR_ids.THEME_PLAGUEBEARER;
 
-import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import data.scripts.ai.SKR_akitaAI;
 import data.scripts.ai.SKR_antiMissileAI;
 import data.scripts.ai.SKR_canAI;
@@ -25,10 +20,9 @@ import data.scripts.ai.SKR_oversteerMissileAI;
 import data.scripts.ai.SKR_stepMissileAI;
 import data.scripts.ai.SKR_sunburstMissileAI;
 import data.scripts.world.SEEKER_CampaignPlugin;
-import org.magiclib.bounty.MagicBountyCampaignPlugin;
+import org.magiclib.campaign.MagicDeferredDHullRestore;
 import org.magiclib.util.MagicSettings;
 import data.scripts.util.SKR_plagueEffect;
-import static data.scripts.util.SKR_txt.txt;
 import data.scripts.world.SKR_seekerGen;
 import java.util.HashMap;
 import java.util.Map;
@@ -86,6 +80,8 @@ public class SKR_modPlugin extends BaseModPlugin {
         
         SKR_plagueEffect.loadPlagueData();
         bossArrivalSounds=MagicSettings.getStringMap("seeker", "plaguebearer_warp");
+
+        MagicDeferredDHullRestore.enableForMod("SEEKER");
     }
     
     @Override
