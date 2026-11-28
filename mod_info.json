@@ -20,7 +20,7 @@
     }
   ],
   "jars": [
-    "jar/SEEKER.jar"
+    "jars/SEEKER.jar"
   ],
   "modPlugin": "data.scripts.SKR_modPlugin",
 }

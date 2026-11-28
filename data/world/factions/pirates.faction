@@ -31,10 +31,10 @@
     "knownWeapons":{
         "weapons":[
             "SKR_minigun",
-            "SKR_stepMissilesLauncher",
-            "SKR_stepMissilesRack",
-            "SKR_accelMissilesLauncher",
-            "SKR_accelMissileRack",
+            #"SKR_stepMissilesLauncher",
+            #"SKR_stepMissilesRack",
+            #"SKR_accelMissilesLauncher",
+            #"SKR_accelMissileRack",
         ],
     },
 },

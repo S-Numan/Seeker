@@ -1,10 +1,10 @@
 {
     "hullFrequency":{
         "hulls":{
-            "SKR_hedone":0.25,
+            "SKR_hedone":0.1,
 
-            "SKR_aethernium":0.25,
-            "SKR_marksman":0.25,
+            "SKR_aethernium":0.20,
+            "SKR_marksman":0.15,
             "SKR_557":0.12,
 
             "SKR_tumbleweed":0.25,
