@@ -1,6 +1,6 @@
 SEEKER
 0.67
-  - Compiled for 0.98.5a
+  - 0.98.5a compatibility
   - Finally fix that extremely hard to diagnose invincibility issue on boss warp in.
   - Completely rewrite the boss warp in targetting and location grabbing logic, bosses will now choose the warp in destination closer to allies.
   - Prevent plague fleets from retreating, ever.
@@ -10,6 +10,8 @@ SEEKER
   - Set plague faction as hostile to player by default.
   - Fix some typos
   - Removed bounty deadlines
+  - Further tweak faction hull frequency.
+  - Remove certain known weapons from some factions, such as the exotic missiles from the pirates.
 
 0.66
   - Recompiled with Nexerelin to fix some issues, for example, the "A Knight's Tale" Voulge custom start will no longer crash.

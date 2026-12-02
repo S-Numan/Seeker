@@ -81,7 +81,7 @@ public class SKR_modPlugin extends BaseModPlugin {
         SKR_plagueEffect.loadPlagueData();
         bossArrivalSounds=MagicSettings.getStringMap("seeker", "plaguebearer_warp");
 
-        try { // Remind user to update MagicLib as this feature only exists in MagicLib 1.6.2
+        try { // Remind user to update MagicLib as this feature only exists in MagicLib 1.6.2. The try/catch can be removed later when MagicLib is expected to be updated by most users.
             MagicDeferredDHullRestore.enableForMod("SEEKER");
         } catch (Exception e) {
             throw new RuntimeException("Need to update MagicLib", e);
