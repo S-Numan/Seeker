@@ -3,10 +3,8 @@ package data.hullmods
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.combat.ShipHullSpecAPI
 import com.fs.starfarer.api.combat.ShipVariantAPI
-import com.fs.starfarer.api.fleet.FleetMemberType
 import data.scripts.ReflectionUtilsSafe.safeInvoke
 import org.magiclib.util.api.createFleetMember
-import org.magiclib.util.api.removeModFull
 import org.magiclib.util.reflection.boxed.BoxedRefitTab
 
 internal object SKR_BoxedRefitTab {
@@ -16,6 +14,8 @@ internal object SKR_BoxedRefitTab {
     private const val METHOD_CLEAR_SLOT = "clearSlot"
     private const val METHOD_CLEAR_FIGHTER_SLOT = "clearFighterSlot"
 
+    // Wouldn't it have been easier to strip everything to cargo, then re-add them via the CoreAutoFit plugin instead of complicatedly detecting and removing only what needs to be removed?
+    // Hmm ... wish I had that thought earlier, too late now. - Numan
 
     @JvmStatic
     fun swapHull(variant: ShipVariantAPI, hull: ShipHullSpecAPI) {
