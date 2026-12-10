@@ -3,13 +3,12 @@ package data.hullmods;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.CargoStackAPI;
-import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
-import org.magiclib.util.reflection.boxed.BoxedRefitTab;
+import data.scripts.util.SKR_RefitTabHullSwitcher;
 
 /**
  * Switches between the eight Siegfried hull skins (SKR_siegfried_xyz), each letter of 'xyz' being either a or b.
@@ -81,7 +80,7 @@ public class SKR_siegfriedLoadout extends BaseHullMod{
         ShipHullSpecAPI newHull = Global.getSettings().getHullSpec(PREFIX + newCode);
         swappingHull = true;
         try {
-            SKR_BoxedRefitTab.swapHull(variant, newHull);
+            SKR_RefitTabHullSwitcher.swapHull(variant, newHull);
         } finally {
             swappingHull = false;
         }

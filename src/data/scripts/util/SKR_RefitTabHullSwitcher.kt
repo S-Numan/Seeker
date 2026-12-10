@@ -1,4 +1,4 @@
-package data.hullmods
+package data.scripts.util
 
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.combat.ShipAPI
@@ -11,7 +11,7 @@ import data.scripts.ReflectionUtilsSafe.safeInvoke
 import org.magiclib.util.api.createFleetMember
 import org.magiclib.util.reflection.boxed.BoxedRefitTab
 
-internal object SKR_BoxedRefitTab {
+internal object SKR_RefitTabHullSwitcher {
     private const val METHOD_SET_FLEET_MEMBER = "setFleetMember"
     private const val METHOD_SET_FORCE_SET_MEMBER_NEXT_CALL = "setForceSetMemberNextCall"
     private const val METHOD_GET_DESIGN_DISPLAY = "getDesignDisplay"
@@ -26,7 +26,7 @@ internal object SKR_BoxedRefitTab {
     fun swapHull(variant: ShipVariantAPI, hull: ShipHullSpecAPI) {
         val swapped = refitTabFor(variant)?.let { tab ->
             runCatching { setCurrentShipHullSpec(tab, hull) }
-                .onFailure { Global.getLogger(SKR_BoxedRefitTab::class.java).error("Refit hull swap failed", it) }
+                .onFailure { Global.getLogger(SKR_RefitTabHullSwitcher::class.java).error("Refit hull swap failed", it) }
                 .getOrDefault(false)
         } ?: false
         if (swapped) return
@@ -153,7 +153,7 @@ internal object SKR_BoxedRefitTab {
             member.updateStats()
             member.numFlightDecks
         } catch (t: Throwable) {
-            Global.getLogger(SKR_BoxedRefitTab::class.java).error("Could not compute fighter bays", t)
+            Global.getLogger(SKR_RefitTabHullSwitcher::class.java).error("Could not compute fighter bays", t)
             newHull.fighterBays
         }
 
