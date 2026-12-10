@@ -77,7 +77,7 @@ Remove this hullmod to install an Advanced Targeting Core instead.",,graphics/SE
 Flux Torpedoes System Fitting,SKR_siegfried_xax,,,,"special, req_spaceport, no_build_in, hide_in_codex",,,,TRUE,,0,0,0,0,data.hullmods.SKR_flavorHullmod_order2,"Modifies the flux grid with a diverter to accomodate a Flux Torpedoes system.
 
 Remove this hullmod to install two flight decks instead.",,graphics/SEEKER/hullmods/SKR_siegfried_fluxTorpedoes.png
-Flight Decks Fitting,SKR_siegfried_xbx,,,,"special, req_spaceport, no_build_in, hide_in_codex",,,,TRUE,,0,0,0,0,data.hullmods.SKR_twoDecks,"Modifies the rear section of the ship to accomodate a small autofactory and a pair of flight decks.
+Flight Decks Fitting,SKR_siegfried_xbx,,,,"special, req_spaceport, no_build_in, hide_in_codex",,,,TRUE,,0,0,0,0,data.hullmods.SKR_flavorTwoDecks,"Modifies the rear section of the ship to accomodate a small autofactory and a pair of flight decks.
 
 Remove this hullmod to install a Flux Torpedoes system instead.",,graphics/hullmods/converted_hangar.png
 ,,,,,,,,,,,,,,,,,,

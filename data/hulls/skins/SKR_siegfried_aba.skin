@@ -9,6 +9,7 @@
     "restoreToBaseHull":false,
     "addHints":["HIDE_IN_CODEX"],
     "tech":"Low Tech",
+    "fighterBays":2,
     "removeWeaponSlots":[
         "LARGE2",
         "LARGE3",

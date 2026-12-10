@@ -10,11 +10,11 @@ import com.fs.starfarer.api.util.Misc;
 import static data.scripts.util.SKR_txt.txt;
 import java.awt.Color;
 
-public class SKR_twoDecks extends BaseHullMod {
+public class SKR_flavorTwoDecks extends BaseHullMod {
     
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getNumFighterBays().modifyFlat(id, 2);
+        //stats.getNumFighterBays().modifyFlat(id, 2);
     }
     
     @Override

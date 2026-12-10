@@ -76,11 +76,6 @@ public class SKR_siegfriedLoadout extends BaseHullMod{
         code[missing] = code[missing] == 'a' ? 'b' : 'a';
         String newCode = new String(code);
 
-        if (missing == 0) { // Core switch?
-            //remove ITU, as they conflict.
-            removeModRefundingStoryPoint(variant, "targetingunit");
-            removeModRefundingStoryPoint(variant, "dedicated_targeting_core");
-        }
         addSelectors(variant, newCode);
 
         ShipHullSpecAPI newHull = Global.getSettings().getHullSpec(PREFIX + newCode);
@@ -105,24 +100,5 @@ public class SKR_siegfriedLoadout extends BaseHullMod{
                 cargo.removeStack(s);
             }
         }
-    }
-
-    /** This doesn't work well when involving bonus xp, so don't use it for non-capital ships or built-in-s-mods! */
-    private static void removeModRefundingStoryPoint(ShipVariantAPI variant, String modId) {
-        boolean wasSMod = variant.getSMods().contains(modId);
-        variant.removeMod(modId);
-        variant.removePermaMod(modId);
-
-        if (!wasSMod || refitTabFor(variant) == null) return;
-
-        SectorAPI sector = Global.getSector();
-        if (sector != null) {
-            sector.getPlayerStats().addStoryPoints(1);
-        }
-    }
-
-    private static BoxedRefitTab refitTabFor(ShipVariantAPI variant) {
-        BoxedRefitTab tab = BoxedRefitTab.get();
-        return (tab != null && tab.getCurrentVariant() == variant) ? tab : null;
     }
 }

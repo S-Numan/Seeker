@@ -1,8 +1,12 @@
 package data.hullmods
 
 import com.fs.starfarer.api.Global
+import com.fs.starfarer.api.combat.ShipAPI
 import com.fs.starfarer.api.combat.ShipHullSpecAPI
 import com.fs.starfarer.api.combat.ShipVariantAPI
+import com.fs.starfarer.api.fleet.FleetMemberAPI
+import com.fs.starfarer.api.impl.campaign.plog.PlaythroughLog
+import com.fs.starfarer.api.impl.campaign.plog.SModRecord
 import data.scripts.ReflectionUtilsSafe.safeInvoke
 import org.magiclib.util.api.createFleetMember
 import org.magiclib.util.reflection.boxed.BoxedRefitTab
@@ -13,6 +17,7 @@ internal object SKR_BoxedRefitTab {
     private const val METHOD_GET_DESIGN_DISPLAY = "getDesignDisplay"
     private const val METHOD_CLEAR_SLOT = "clearSlot"
     private const val METHOD_CLEAR_FIGHTER_SLOT = "clearFighterSlot"
+    private const val METHOD_GET_SHIP = "getShip"
 
     // Wouldn't it have been easier to strip everything to cargo, then re-add them via the CoreAutoFit plugin instead of complicatedly detecting and removing only what needs to be removed?
     // Hmm ... wish I had that thought earlier, too late now. - Numan
@@ -43,6 +48,59 @@ internal object SKR_BoxedRefitTab {
         }
     }
 
+    private fun removeInapplicableMods(refitTab: BoxedRefitTab, variant: ShipVariantAPI) {
+        val ship = refitTab.shipDisplay.safeInvoke(METHOD_GET_SHIP) as? ShipAPI ?: return
+        val removedSMods = mutableListOf<String>()
+        var removedAny = false
+
+        for (modId in variant.hullMods.toList()) {
+            if (variant.hullSpec.isBuiltInMod(modId)) continue // built-ins can't be removed, and they're what the others conflict with
+            val effect = Global.getSettings().getHullModSpec(modId)?.effect ?: continue
+            if (effect.isApplicableToShip(ship)) continue
+
+            if (modId in variant.sMods) removedSMods += modId
+            variant.removePermaMod(modId)
+            variant.removeMod(modId)
+            removedAny = true
+        }
+
+        val member = refitTab.getCurrentMember()
+        if (removedSMods.isNotEmpty() && member != null) refundSModsAsBonusXp(member, removedSMods)
+        if (removedAny) refitTab.syncWithCurrentVariant()
+    }
+
+
+    /**
+     * Refunds removed S-mods as bonus XP, accounting for any bonus XP already gained on installation.
+     */
+    private fun refundSModsAsBonusXp(member: FleetMemberAPI, removedSMods: List<String>) {
+        val records = PlaythroughLog.getInstance().sModsInstalled
+        val used = mutableListOf<SModRecord>()
+        var points = 0f
+        var alreadyGained = 0f
+
+        for (record in records) {
+            if (record.member !== member) continue
+            if (record.sMods.none { it in removedSMods }) continue
+            points += record.spSpent
+            alreadyGained += record.bonusXPFractionGained * record.spSpent
+            used += record
+        }
+        if (points <= 0f) return
+
+        records.removeAll(used)
+        val fraction = 1f - alreadyGained / points
+        if (fraction <= 0f) return
+
+        val stats = Global.getSector()?.playerStats ?: return
+        stats.setOnlyAddBonusXPDoNotSpendStoryPoints(true)
+        try {
+            stats.spendStoryPoints(Math.round(points), true, null, true, fraction, null)
+        } finally {
+            stats.setOnlyAddBonusXPDoNotSpendStoryPoints(false)
+        }
+    }
+
     private fun setCurrentShipHullSpec(refitTab: BoxedRefitTab, hull: ShipHullSpecAPI): Boolean {
         val variant = refitTab.getCurrentVariant() ?: return false
         refitTab.getCurrentMember() ?: return false
@@ -52,7 +110,9 @@ internal object SKR_BoxedRefitTab {
         removeOrphanedItems(refitTab, variant, hull)
         variant.setHullSpecAPI(hull)
         dropStaleBuiltInMods(variant, oldHull)
-        return rebuildForCurrentHullSpec(refitTab)
+        val rebuilt = rebuildForCurrentHullSpec(refitTab)
+        if (rebuilt) removeInapplicableMods(refitTab, variant)
+        return rebuilt
     }
 
     private fun rebuildForCurrentHullSpec(refitTab: BoxedRefitTab): Boolean {
