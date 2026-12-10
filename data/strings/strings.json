@@ -43,12 +43,7 @@
 		"siegShield":"SHIELD",
 		"siegShieldOn":"Shield Online",
 		"siegShieldOff":"Shield Offline",
-		
-		"TTIP_sieg0":"!!! WARNING !!!",
-		"TTIP_sieg1":"Due to engine limitations, after swapping the special system hullmods you ",
-		"TTIP_sieg2":"MUST select a different ship then come back to properly apply the changes.",
-		"TTIP_sieg3":" Weird bugs will occur otherwise. Please note that the entire fit will be reset, including the baked-in hullmods.",
-		
+
 		#STARTS
 
 		"poison_fleetA":"Backstabbing Cowards",
