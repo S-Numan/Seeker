@@ -56,12 +56,15 @@ public class SKR_plagueEffect {
     public static Map<String,Float> SOURCES = new HashMap<>();
     public static List<String> WEAPONS = new ArrayList<>();
     public static List<String> LPC = new ArrayList<>();
-    
+
     public static void loadPlagueData(){
         HSS = MagicSettings.getFloat("seeker", "plague_HSSmult");
         RATES = MagicSettings.getFloatMap("seeker", "plague_rates");
         LPC = MagicSettings.getList("seeker", "plague_LPC");
         
+        SOURCES.clear();
+        WEAPONS.clear();
+
         Map<String,String>rawWeapons = MagicSettings.getStringMap("seeker", "plague_weapons");
         for(Map.Entry<String,String> w : rawWeapons.entrySet()){
             SOURCES.put(w.getKey(), RATES.get(w.getValue()));

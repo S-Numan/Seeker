@@ -60,12 +60,15 @@ public class SKR_missileFabAI implements ShipSystemAIScript
             
             //evaluate need
             
+            if (WEAPONS.isEmpty()) return;
+
             float need = 0;
             float i = 0;
             for (WeaponAPI w : WEAPONS){
                 
                 float ammo = w.getAmmo();
                 float maxAmmo = w.getMaxAmmo();
+                if (maxAmmo <= 0) continue;
                 
                 float ratio = ammo/maxAmmo;
                 
@@ -75,7 +78,7 @@ public class SKR_missileFabAI implements ShipSystemAIScript
 //                need += (float)(( FastTrig.cos(( ratio + 2 )*MathUtils.FPI)/4) + 1 );
                 
             }
-            need = need/i;
+            need = i > 0 ? need/i : 0;
             
             //evaluate threat
             

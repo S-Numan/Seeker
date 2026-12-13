@@ -103,8 +103,8 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
         for(StarSystemAPI system : Global.getSector().getStarSystems()){
             if(system.hasTag(Tags.THEME_REMNANT)){
                 for(CampaignFleetAPI fleet : system.getFleets()){
-                    if (fleet.isStationMode() ){
-                        if( fleet.getFlagship().getVariant().getHullVariantId().equals("remnant_station2_Standard")){
+                    if (fleet.isStationMode()){
+                        if(fleet.getFlagship() != null && fleet.getFlagship().getVariant().getHullVariantId().equals("remnant_station2_Standard")){
                             stations.add(fleet);
                         }
                     }
@@ -148,7 +148,7 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
                 for(String theme : blacklist){
                     if(!station.getStarSystem().hasTag(theme)){
                         //try to avoid blackholes and pulsars but keep as a backup
-                        if(station.getStarSystem().getStar().getSpec().isPulsar()||station.getStarSystem().getStar().getSpec().isBlackHole()){
+                        if(station.getStarSystem().getStar() != null && (station.getStarSystem().getStar().getSpec().isPulsar()||station.getStarSystem().getStar().getSpec().isBlackHole())){
                             float dist=MathUtils.getDistanceSquared(station.getStarSystem().getLocation(), new Vector2f());
                             if(dist<distance){
                                 distance=dist;

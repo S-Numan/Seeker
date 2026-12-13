@@ -20,6 +20,7 @@ SEEKER
   - . Range reduced from 1250 to 1200
   - . Sound effect volume slightly reduced.
   - . Inaccuracy increased to 2.8f from 2.5f
+  - Remove CR per use penalty for the time splitter.
 
 0.66
   - Recompiled with Nexerelin to fix some issues, for example, the "A Knight's Tale" Voulge custom start will no longer crash.

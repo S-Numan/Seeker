@@ -12,6 +12,7 @@ public class SKR_systemSkillBuff implements EveryFrameWeaponEffectPlugin {
     public void advance(float amount, CombatEngineAPI engine, WeaponAPI weapon){
         if(!runOnce){
             runOnce=true;
+            if (weapon.getShip() == null || weapon.getShip().getSystem() == null) return;
             //quick ammo buff for systems that have charges but no regen
             int SYSTEM_AMMO = weapon.getShip().getSystem().getAmmo();
             float ammo = weapon.getShip().getMutableStats().getSystemRangeBonus().getBonusMult();

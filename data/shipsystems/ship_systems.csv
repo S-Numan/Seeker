@@ -13,7 +13,7 @@ Blitz Skimmer,SKR_displacer,,,,,,,,9,0.2,0.05,,0.05,0,,TRUE,,TRUE,,,,,,,,,graphi
 Attitude Jets,SKR_attitudejets,,,,,,,,4,0.08,0.5,1,0.5,0,,,,,,,,,,,,,graphics/icons/hullsys/maneuvering_jets.png
 Twin Burn Chamber,SKR_burn,,,,,,,,,,2,,1,5,TRUE,TRUE,,,,,,,,,,,graphics/icons/hullsys/burn_drive.png
 Advanced Temporal Shell,SKR_temporalshell,,,,,,,,2,0.02,1,8,1,,,,,,,,,,,,,,graphics/icons/hullsys/temporal_shell.png
-Time Splitter,SKR_timeSplitter,,,,,,0.15,0.02,,,0.5,3,0.5,2,,,,,,,,,,,,,graphics/icons/hullsys/temporal_shell.png
+Time Splitter,SKR_timeSplitter,,,,,,0.15,,,,0.5,3,0.5,2,,,,,,,,,,,,,graphics/icons/hullsys/temporal_shell.png
 Twin-Layer Shielding,SKR_twinShield,,,,,,0.05,,,,0.25,,1,3,TRUE,,,TRUE,,,,,,,,,graphics/SEEKER/icons/hullsys/SKR_twinShield.png
 P-Teleporter (limited),SKR_phaseteleporter,,,,,,0.2,,3,0.03,0.75,0,0.75,,,TRUE,,TRUE,,,,,,,,,graphics/icons/hullsys/displacer.png
 Point Defense Drones,SKR_staffDrone,,,,,,,,6,0.05,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_pd_mid.png

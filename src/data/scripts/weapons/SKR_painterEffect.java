@@ -13,13 +13,15 @@ import java.awt.Color;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.WeakHashMap;
+
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 public class SKR_painterEffect implements EveryFrameWeaponEffectPlugin {
 
     private final String ID = "PAINTED";
-    public Map< ShipAPI , Float > TARGETS = new HashMap<>();
+    public Map< ShipAPI , Float > TARGETS = new WeakHashMap<>();
     
     private final Vector2f SIZE = new Vector2f(28,19);
     private boolean runOnce=false;

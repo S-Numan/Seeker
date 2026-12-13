@@ -93,7 +93,7 @@ public class SKR_neutrinoScanData {
         //add to the total time spent with the ability active
         scanLevel=days/FULL_SCAN;        
         if(mem.contains(memKey)){
-            scanLevel = Math.min((float)mem.get(memKey)+scanLevel, 1);
+            scanLevel = Math.min(mem.getFloat(memKey)+scanLevel, 1);
             mem.set(memKey, scanLevel);
         } else {
             mem.set(memKey, scanLevel);
@@ -221,12 +221,7 @@ public class SKR_neutrinoScanData {
         //looks suspiciously complicated, lets try to make it simple
 //        int batch = (int) Math.ceil(initialCount / 1f);
 //        for (int i = 0; i < batch; i++) {
-        for (int i = 0; i < special.size(); i++) {
-            
-            //skip if there is nothing left
-            if (special.isEmpty()) {
-                break;
-            }
+        while (!special.isEmpty()) {
             
             //extract first entry of the stack
             SectorEntityToken curr = special.remove(0);

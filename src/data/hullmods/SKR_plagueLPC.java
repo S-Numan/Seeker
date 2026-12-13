@@ -16,7 +16,13 @@ import java.awt.Color;
 public class SKR_plagueLPC extends BaseHullMod {    
 
     private final float REFIT_BONUS=0.05f;
-    private final float CR_LOSS = SKR_plagueEffect.RATES.get("STRONG");
+
+    private static final float DEFAULT_CR_LOSS = 0f; // fallback
+    private final float CR_LOSS = getStrongRate();
+    private static float getStrongRate() {
+        Float rate = SKR_plagueEffect.RATES.get("STRONG");
+        return rate != null ? rate : DEFAULT_CR_LOSS;
+    }
     
     private final String DESC0=txt("plagueWarning");
     private final String DESC1=""+SKR_plagueEffect.RATES.get("STRONG");

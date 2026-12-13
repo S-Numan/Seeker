@@ -18,6 +18,8 @@ import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
+import java.util.WeakHashMap;
+
 import org.lazywizard.lazylib.MathUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -31,8 +33,8 @@ public class SKR_balisongEffect implements EveryFrameWeaponEffectPlugin {
     private final Vector2f FOLDED_POS=new Vector2f(25,16);
         
     //modules overlap
-    private Map<WeaponAPI, Vector2f> MODULE_POS=new HashMap<>();
-    private Map<WeaponAPI, Vector2f> MODULE_OFST=new HashMap<>();
+    private Map<WeaponAPI, Vector2f> MODULE_POS=new WeakHashMap<>();
+    private Map<WeaponAPI, Vector2f> MODULE_OFST=new WeakHashMap<>();
     
     private boolean runOnce=false, activated=false, fullCharge=false, inbound=false, SHADER=false;
     private ShipAPI ship, moduleLeft, moduleRight;
