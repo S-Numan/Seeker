@@ -17,7 +17,7 @@ public class SKR_gatlingEffect implements BeamEffectPlugin {
     
     private final Color PARTICLE_COLOR = new Color(125,0,155,255);
     private boolean hasFired=false, runOnce=false;
-    private final float WIDTH = 20, MAX_OFFSET=2.5f;
+    private final float WIDTH = 20, MAX_OFFSET=2.8f;
     private IntervalUtil timer = new IntervalUtil(0.11f,0.14f);
     
     @Override
@@ -84,7 +84,7 @@ public class SKR_gatlingEffect implements BeamEffectPlugin {
                         Color.WHITE
                 );
                 //play sound (to avoid limitations with the way weapon sounds are handled)
-                Global.getSoundPlayer().playSound("SKR_gatling_fire", 1f, 1f, start, beam.getSource().getVelocity());                
+                Global.getSoundPlayer().playSound("SKR_gatling_fire", 1f, 0.8f, start, beam.getSource().getVelocity());
             }
             
             if (beam.didDamageThisFrame() && MagicRender.screenCheck(0.25f, end)){

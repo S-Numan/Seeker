@@ -1,8 +1,8 @@
 SEEKER
 0.67
-  - 0.98.5a compatibility
-  - Finally fix that extremely hard to diagnose invincibility issue on boss warp in.
-  - Completely rewrite the boss warp in targetting and location grabbing logic, bosses will now choose the warp in destination closer to allies.
+  - 0.98.5a compatibility update.
+  - Finally fix that extremely hard to diagnose invincibility issue on boss warp in (in at least one case, hopefully that one case is all)
+  - Completely rewrite the boss warp in targetting and location grabbing logic, bosses will now choose their warp in destination closer to allies.
   - Prevent plague fleets from retreating, ever.
   - Fix incorrect captain rank on the 'SKR_siegfried' bounty.
   - Mark more things with codex_unlockable
@@ -13,6 +13,10 @@ SEEKER
   - Further tweak faction hull frequency.
   - Remove certain known weapons from some factions, such as the exotic missiles from the pirates.
   - Renamed Nova to Vesta
+  - Gatling Lance weapon:
+  -   Range reduced from 1250 to 1200
+  -   Sound effect volume slightly reduced.
+  -   Inaccuracy increased to 2.8f from 2.5f
 
 0.66
   - Recompiled with Nexerelin to fix some issues, for example, the "A Knight's Tale" Voulge custom start will no longer crash.
