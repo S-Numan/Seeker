@@ -12,6 +12,7 @@ SEEKER
   - Removed bounty deadlines
   - Further tweak faction hull frequency.
   - Remove certain known weapons from some factions, such as the exotic missiles from the pirates.
+  - Renamed Nova to Vesta
 
 0.66
   - Recompiled with Nexerelin to fix some issues, for example, the "A Knight's Tale" Voulge custom start will no longer crash.

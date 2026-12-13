@@ -125,7 +125,7 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
 //        }
         
         if(stations.isEmpty()){
-            LOG.info("No suitable system found to spawn NOVA.");
+            LOG.info("No suitable system found to spawn VESTA.");
         } else {
             //try to avoid HMI systems
             List<String> blacklist = new ArrayList<>();
@@ -167,7 +167,7 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
             //switch to backup if needed
             if(selected==null)selected=backup;
             
-            LOG.info("Adding NOVA boss fleet in "+selected.getStarSystem().getName());
+            LOG.info("Adding VESTA boss fleet in "+selected.getStarSystem().getName());
             
             //add cool derelict to salvage
             SectorEntityToken onyx = MagicCampaign.createDerelict(
