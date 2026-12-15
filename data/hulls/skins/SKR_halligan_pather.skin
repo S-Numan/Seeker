@@ -5,7 +5,7 @@
     "descriptionId":"SKR_halligan",
 	"descriptionPrefix":"Fanatics of the Luddic Path have made this ship their own, stripping out all unnecessary furnishing and transforming it into a haphazard vehicle of holy war.",
     "spriteName": "graphics/SEEKER/ships/gunships/SKR_halligan_body_lp.png",
-    "baseValueMult":0.8,
+    "baseValueMult":0.85,
 	"fleetPoints":14,
 	"ordnancePoints":150,
     #"restoreToBaseHull":true,
