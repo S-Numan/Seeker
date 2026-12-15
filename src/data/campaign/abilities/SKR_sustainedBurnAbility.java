@@ -181,6 +181,20 @@ public class SKR_sustainedBurnAbility extends BaseToggleAbility {
     }
 
     @Override
+    public boolean isUsable() {
+        if (!super.isUsable()) return false;
+        if (getFleet() == null) return false;
+
+        CampaignFleetAPI fleet = getFleet();
+        if (!fleet.isAIMode() && fleet.getCargo().getFuel() <= 0 &&
+                fleet.getContainingLocation() != null && fleet.getContainingLocation().isHyperspace()) {
+            return false;
+        }
+
+        return true;
+    }
+
+    @Override
     public void fleetJoinedBattle(BattleAPI battle) {
         if (!battle.isPlayerInvolved()) {
             deactivate();
