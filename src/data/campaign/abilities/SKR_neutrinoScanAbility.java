@@ -26,8 +26,7 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
 
     @Override
     protected String getActivationText() {
-        if (COMMODITY_ID != null && getFleet() != null && getFleet().getCargo().getCommodityQuantity(COMMODITY_ID) <= 0
-                && !Global.getSettings().isDevMode()) {
+        if (getFleet() != null && !hasRequiredCommodity(getFleet())) {
             return null;
         }
         return txt("ENS_activate");
@@ -77,25 +76,22 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
                 pad, highlight,
                 txt("ENS_tt3h"));
 
-        if (COMMODITY_ID != null) {
-            String unit = txt("skill_unit");
-            if (COMMODITY_PER_DAY != 1) {
-                unit = txt("skill_units");
-            }
-            CommoditySpecAPI commodity = getCommodity();
-            unit += txt("skill_of") + commodity.getName().toLowerCase();
-
-            tooltip.addPara(txt("ENS_tt4a") + unit + txt("ENS_tt4b"),
-                    pad, highlight,
-                    "" + (int) DETECTABILITY_PERCENT + txt("%"),
-                    "" + Misc.getRoundedValueMaxOneAfterDecimal(COMMODITY_PER_DAY)
-            );
-        } else {
-            tooltip.addPara(txt("ENS_tt5"),
-                    pad, highlight,
-                    "" + (int) DETECTABILITY_PERCENT + txt("%")
-            );
+        //if (COMMODITY_ID != null) {
+        String unit = txt("skill_unit");
+        if (COMMODITY_PER_DAY != 1) {
+            unit = txt("skill_units");
         }
+        CommoditySpecAPI commodity = getCommodity();
+        unit += txt("skill_of") + commodity.getName().toLowerCase();
+
+        tooltip.addPara(txt("ENS_tt4a") + unit + txt("ENS_tt4b"),
+                pad, highlight,
+                "" + (int) DETECTABILITY_PERCENT + txt("%"),
+                "" + Misc.getRoundedValueMaxOneAfterDecimal(COMMODITY_PER_DAY)
+        );
+        //} else {
+        //    tooltip.addPara(txt("ENS_tt5"), pad, highlight, "" + (int) DETECTABILITY_PERCENT + txt("%"));
+        //}
 
         if (getFleet() != null && getFleet().isInHyperspace()) {
             tooltip.addPara(txt("ENS_tt6"), bad, pad);
@@ -140,7 +136,7 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
         float days = Global.getSector().getClock().convertToDays(amount);
         phaseAngle += days * 360f * 10f;
         phaseAngle = Misc.normalizeAngle(phaseAngle);
-        
+
         //memory stuff
         String memKey = "$scan_"+fleet.getContainingLocation().getId();
         MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
@@ -149,26 +145,34 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
         } else {
             scanLevel=0;
         }
-        
+
         if (data == null) {
             data = new SKR_neutrinoScanData(this);
         }
         data.advance(days);
 
-        if (COMMODITY_ID != null) {
-            float cost = days * COMMODITY_PER_DAY;
-            if (fleet.getCargo().getCommodityQuantity(COMMODITY_ID) > 0 || Global.getSettings().isDevMode()) {
+        float cost = days * COMMODITY_PER_DAY;
+        if (hasRequiredCommodity(fleet)) {
+            cost = Math.min(cost, fleet.getCargo().getCommodityQuantity(COMMODITY_ID));
+            if (cost > 0) {
                 fleet.getCargo().removeCommodity(COMMODITY_ID, cost);
-            } else {
-                CommoditySpecAPI commodity = getCommodity();
-                fleet.addFloatingText("Out of " + commodity.getName().toLowerCase(), Misc.setAlpha(entity.getIndicatorColor(), 255), 0.5f);
-                deactivate();
             }
-        }
-
-        if (fleet.isInHyperspace()) {
+        } else if (isActive()) {
+            // Also happens when pressing the button despite none being available. Visibly informs the player of the issue.
+            CommoditySpecAPI commodity = getCommodity();
+            fleet.addFloatingText("Out of " + commodity.getName().toLowerCase(), Misc.setAlpha(entity.getIndicatorColor(), 255), 0.5f);
             deactivate();
         }
+
+        if (fleet.isInHyperspace() && isActive()) {
+            deactivate();
+        }
+    }
+
+    private boolean hasRequiredCommodity(CampaignFleetAPI fleet) {
+        if (Global.getSettings().isDevMode())
+            return true;
+        return fleet.getCargo().getCommodityQuantity(COMMODITY_ID) > 0;
     }
 
     public CommoditySpecAPI getCommodity() {
@@ -182,7 +186,7 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
             return false;
         }
 
-        return isActive() || !fleet.isInHyperspace();
+        return !fleet.isInHyperspace();
     }
 
     @Override
@@ -312,7 +316,7 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
                 float angle = (float) Math.toDegrees(segIndex * anglePerSegment);
 
                 //wavy animation in the detection ring
-                float pulseSin = (float) Math.sin(phaseAngleRad);                
+                float pulseSin = (float) Math.sin(phaseAngleRad);
 //                float pulseMax = thickness * 0.5f;
 //                pulseMax = thickness * 0.2f;
                 float pulseMax = 2 + 8*(1-scanLevel); //wavy animation decays over time
@@ -337,11 +341,11 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
                 grav *= 250f / 750f;
                 grav *= progress;
                 rOuter += grav;
-                
+
                 //spikes get colored now
                 float blend = grav/66f;
                 Color spikeColor = Misc.interpolateColor(color, Color.RED, Math.min(Math.max(blend,0),1));
-                
+
                 float alpha = alphaMult;
                 alpha *= 0.25f + Math.min(grav / 100, 0.75f);
 

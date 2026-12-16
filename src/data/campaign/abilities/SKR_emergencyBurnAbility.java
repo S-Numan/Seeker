@@ -70,7 +70,7 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
 //        fleet.getCommanderStats().getDynamic().getStat(Stats.CORONA_EFFECT_MULT).modifyMult(getModId(), 0f);
 //        fleet.getStats().getDynamic().getStat(Stats.CORONA_EFFECT_MULT).modifyMult(getModId(), 0f);
 //        fleet.getStats().getDynamic().getStat(Stats.NAVIGATION_PENALTY_MULT).modifyMult(getModId(), 0f);
-        
+
         for(FleetMemberAPI m : fleet.getMembersWithFightersCopy()){
             if(m.isFighterWing())continue;
             m.getStats().getDynamic().getStat(Stats.CORONA_EFFECT_MULT).modifyMult(getModId(), 0f);
@@ -126,7 +126,7 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
 //        fleet.getCommanderStats().getDynamic().getStat(Stats.CORONA_EFFECT_MULT).unmodify(getModId());
 //        fleet.getStats().getDynamic().getStat(Stats.NAVIGATION_PENALTY_MULT).unmodify(getModId());
 //        fleet.getStats().getDynamic().getStat(Stats.CORONA_EFFECT_MULT).unmodify(getModId());
-        
+
         for(FleetMemberAPI m : fleet.getMembersWithFightersCopy()){
             if(m.isFighterWing())continue;
             m.getStats().getDynamic().getStat(Stats.CORONA_EFFECT_MULT).unmodify(getModId());
@@ -206,14 +206,14 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
                 "" + (int) ((1f - SENSOR_RANGE_MULT) * 100f) + txt("%"),
                 "" + (int) (DETECTABILITY_PERCENT) + txt("%")
         );
-        
+
         tooltip.addPara(txt("EEB_tt2"),
                 pad,
                 highlight,
                 txt("EEB_tt2h")
         );
-        
-        
+
+
         if (supplyCost > 0) {
             tooltip.addPara(txt("EEB_tt3a"), pad,
                     highlight,
@@ -241,7 +241,7 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
             for (FleetMemberAPI member : nonReady) {
                 if (j >= max) {
                     if (nonReady.size() > max + 1) {
-                        tooltip.addToGrid(0, j++, txt("EEB_tt6a"), "", bad);
+                        tooltip.addPara(BaseIntelPlugin.INDENT + txt("EEB_tt6a"), initPad);
                         break;
                     }
                 }
@@ -256,6 +256,7 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
 
                 tooltip.addPara(BaseIntelPlugin.INDENT + str, initPad);
                 initPad = 0f;
+                j++;
             }
         }
         addIncompatibleToTooltip(tooltip, expanded);

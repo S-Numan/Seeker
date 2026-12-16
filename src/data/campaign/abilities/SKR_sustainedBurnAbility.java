@@ -44,7 +44,7 @@ public class SKR_sustainedBurnAbility extends BaseToggleAbility {
             return;
         }
 
-        if (level > 0 && fleet.getCargo().getFuel() <= 0
+        if (level > 0 && !fleet.isAIMode() && fleet.getCargo().getFuel() <= 0
                 && fleet.getContainingLocation() != null && fleet.getContainingLocation().isHyperspace()) {
             deactivate();
             return;
@@ -52,7 +52,7 @@ public class SKR_sustainedBurnAbility extends BaseToggleAbility {
 
         fleet.getMemoryWithoutUpdate().set("$sb_active", true, 0.3f);
         //prevent asteroids impacts
-	fleet.getMemoryWithoutUpdate().set("$asteroidImpactTimeout", true, 0.3f);
+        fleet.getMemoryWithoutUpdate().set("$asteroidImpactTimeout", true, 0.3f);
 
         if (level > 0 && level < 1 && amount > 0) {
             float activateSeconds = getActivationDays() * Global.getSector().getClock().getSecondsPerDay();
@@ -146,7 +146,7 @@ public class SKR_sustainedBurnAbility extends BaseToggleAbility {
             status = txt("skill_on");
         }
 
-        LabelAPI title = tooltip.addTitle(spec.getName());
+        LabelAPI title = tooltip.addTitle(spec.getName() + status);
         title.highlightLast(status);
         title.setHighlightColor(gray);
 
@@ -159,7 +159,7 @@ public class SKR_sustainedBurnAbility extends BaseToggleAbility {
                 "" + (int) Math.round(MAX_BURN_PERCENT) + txt("%"),
                 "" + (int) (DETECTABILITY_PERCENT) + txt("%")
         );
-        
+
         tooltip.addPara(txt("ESB_tt3"), pad,
                 highlight,
                 "" + (int) (TERRAIN_EFFECT_MULT*100) + txt("%"),

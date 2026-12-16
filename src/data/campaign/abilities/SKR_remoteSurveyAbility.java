@@ -24,7 +24,7 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
     public static final float SURVEY_RANGE = 999999f;
     public static final float DETECTABILITY_RANGE_BONUS = 5000f;
     public static final float ACCELERATION_MULT = 4f;
-    
+
     private final float JUMP_POINT_DISTANCE=0.2f;
 
     protected boolean performed = false;
@@ -72,8 +72,11 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
             if (system != null) {
                 for (SectorEntityToken e : system.getAllEntities()) {
                     //planet survey
-                    if (e instanceof PlanetAPI) {
-                        PlanetAPI planet = (PlanetAPI) e;
+                    if (e instanceof PlanetAPI planet) {
+                        //ruins check
+                        if (planet.hasTag(Tags.ORBITAL_JUNK)) {
+                            ruins = true;
+                        }
                         if(planet.getMarket()!=null && planet.getMarket().getSurveyLevel()!=null){
                             MarketAPI market = planet.getMarket();
                             MarketAPI.SurveyLevel surveyLevel = market.getSurveyLevel();
@@ -81,10 +84,6 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
                                 continue;
                             }
                             Misc.setPreliminarySurveyed(market, null, true);
-                        }
-                        //ruins check
-                        if (planet.hasTag(Tags.ORBITAL_JUNK)) {
-                            ruins = true;
                         }
                     } else if (e instanceof CampaignFleetAPI
                             || e.hasDiscoveryXP()
@@ -105,7 +104,7 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
             if (ruins) {
                 fleet.addFloatingText(txt("ERS_ping"), Color.yellow, 2f);
             }
-        } 
+        }
 //        else if(performed && level <= 1f) {
 //            deactivate();
 //        }
@@ -116,16 +115,13 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
         if (!super.isUsable()) {
             return false;
         }
-        
+
         if (getFleet() == null) {
             return false;
         }
 
         CampaignFleetAPI fleet = getFleet();
-        
-        //always usable if already active so that it gets disabled properly
-        if(fleet.getStats().hasMod(getModId()))return true;
-        
+
         if (fleet.isInHyperspaceTransition()) {
             return false;
         }
@@ -216,11 +212,11 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
         tooltip.addPara(txt("ERS_tt1"),
                 pad, highlight,
                 txt("ERS_tt1h"));
-        
+
         tooltip.addPara(txt("ERS_tt2"),
                 pad, highlight,
                 txt("ERS_tt2h"));
-        
+
         tooltip.addPara(txt("ERS_tt3"),
                 pad, highlight,
                 "" + (int) DETECTABILITY_RANGE_BONUS
@@ -255,8 +251,8 @@ public class SKR_remoteSurveyAbility extends BaseDurationAbility {
                 }
             }
             tooltip.addPara(txt("ERS_tt7"), gray, pad);
-            addIncompatibleToTooltip(tooltip, expanded);
         }
+        addIncompatibleToTooltip(tooltip, expanded);
     }
 
     @Override
