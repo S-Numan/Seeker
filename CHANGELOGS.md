@@ -22,6 +22,7 @@ SEEKER
   - . Sound effect volume slightly reduced.
   - . Inaccuracy increased to 2.8f from 2.5f
   - Remove CR per use penalty for the time splitter.
+  - Added ship system tags such as offensive, defensive, and movement.
   - Other assorted minor bug-fixes.
 
 0.66

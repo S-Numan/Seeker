@@ -476,7 +476,7 @@ SKR_drone_sensor,SHIP_SYSTEM,Deploys a pair of drones whose on-board sensors imp
 ,,,,,
 SKR_timeSplitter,SHIP_SYSTEM,"Vastly speeds up the flow of time on board the ship. Generates a significant amount of flux when used.
 
-Side effects may include and not be limited to: Dizziness, feeling of deja-vu, nose bleed, loss of sleep, loss of taste, tinnitus, brief hallucinations, partial loss of hairs, paralysis of the left side, blue coloration of the skin behind the knees and inside the armpits, inversion of the visible colors. Repeated usage of this system is strongly discouraged.",Special,"Vastly speeds up the flow of time on board the ship. Generates a significant amount of flux when used and slightly reduces the combat readiness.",
+Side effects may include and not be limited to: Dizziness, feeling of deja-vu, nose bleed, loss of sleep, loss of taste, tinnitus, brief hallucinations, partial loss of hairs, paralysis of the left side, blue coloration of the skin behind the knees and inside the armpits, inversion of the visible colors. Repeated usage of this system is strongly discouraged.",Special,"Vastly speeds up the flow of time on board the ship. Generates a significant amount of flux when used..",
 ,,,,,
 SKR_overdrive,SHIP_SYSTEM,"Fills an ""overcharge"" gauge expended to vastly increase the ship's performances.
 
