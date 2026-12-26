@@ -11,11 +11,14 @@
             "SKR_retiarius":0.06,
             "SKR_bullhorn":0.12,
 
-            "SKR_cassowary":0.04,
+            #"SKR_cassowary":0.04, # Removed due to overuse
 
             "SKR_malet":0.25,
             "SKR_adze":0.25,
             "SKR_halligan":0.25,
+
+            "SKR_tumbleweed":0.75,
+            "SKR_obelisk": 0.5
         },
     },
 
@@ -39,7 +42,13 @@
             "SKR_tumbleweed",
             "SKR_bullhorn",
 
-            #"SKR_cassowary", #Removed due to overuse
+            #"SKR_cassowary", # Removed due to overuse
+
+            "SKR_retiarius",
+
+            "SKR_malet",
+            "SKR_adze",
+            "SKR_halligan"
         ],
     },
 
@@ -60,7 +69,7 @@
             "SKR_stepMissilesRack",
             "SKR_accelMissilesLauncher",
             "SKR_accelMissileRack",
-            "SKR_minigun",
+            "SKR_minigun"
         ],
     },
 },

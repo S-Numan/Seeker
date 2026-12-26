@@ -6,6 +6,7 @@ SEEKER
   - Siegfried hull:
   - . Hull-mod changes which switch the ship itself to a different variant now no longer require switching from the refit screen, they now apply right away.
   - . Hull-mod changes additionally now return removed weapons/wings instead of removing them completely.
+  - Allowed the Retiarius, Adze, Malet, and Halligan to spawn in independent fleets.
   - Prevent plague fleets from retreating, ever.
   - Fix incorrect captain rank on the 'SKR_siegfried' bounty.
   - Mark more things with codex_unlockable
@@ -21,6 +22,7 @@ SEEKER
   - . Sound effect volume slightly reduced.
   - . Inaccuracy increased to 2.8f from 2.5f
   - Remove CR per use penalty for the time splitter.
+  - Other assorted minor bug-fixes.
 
 0.66
   - Recompiled with Nexerelin to fix some issues, for example, the "A Knight's Tale" Voulge custom start will no longer crash.
