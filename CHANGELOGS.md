@@ -4,8 +4,8 @@ SEEKER
   - Finally fix that extremely hard to diagnose invincibility issue on boss warp in (in at least one case, hopefully that one case is all)
   - Completely rewrite the boss warp in targetting and location grabbing logic, bosses will now choose their warp in destination closer to allies.
   - Siegfried hull:
-  - . Hull-mod changes which switch the ship itself to a different variant now no longer require switching from the refit screen, they now apply right away.
-  - . Hull-mod changes additionally now return removed weapons/wings instead of removing them completely.
+  - . The Hull-mod that switches the ship itself to a different variant now no longer requires exiting the refit screen, they now apply right away.
+  - . The Hull-mod that switches the ship additionally now returns removed weapons/wings instead of removing them completely.
   - Sweeping if minor changes to many variant loadouts and changes to where which are more likely to spawn in where.
   - Allowed the Retiarius, Adze, Malet, and Halligan to spawn in independent fleets.
   - Prevent plague fleets from retreating, ever.
