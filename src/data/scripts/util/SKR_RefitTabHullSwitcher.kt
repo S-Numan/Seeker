@@ -71,7 +71,7 @@ internal object SKR_RefitTabHullSwitcher {
 
 
     /**
-     * Refunds removed S-mods as bonus XP, accounting for any bonus XP already gained on installation.
+     * Refunds S-mods that were removed with bonus xp. This accounts for any bonus XP already gained on installation, to not give too much
      */
     private fun refundSModsAsBonusXp(member: FleetMemberAPI, removedSMods: List<String>) {
         val records = PlaythroughLog.getInstance().sModsInstalled
@@ -125,12 +125,12 @@ internal object SKR_RefitTabHullSwitcher {
         // Force the ship display to rebuild even though it's the same member
         refitTab.refitPanel.safeInvoke(METHOD_SET_FORCE_SET_MEMBER_NEXT_CALL, true)
         try {
-            // Rebuild preview ship and slot/module buttons, using the in-progress variant as-is
+            // Rebuild preview ship and slot/module buttons, using the in-progress variant.
             refitTab.shipDisplay.safeInvoke(METHOD_SET_FLEET_MEMBER, member, variant)
             // Refresh the name labels/buttons panel so it shows the new hull
             (refitTab.refitPanel.safeInvoke(METHOD_GET_DESIGN_DISPLAY))?.safeInvoke(METHOD_SET_FLEET_MEMBER, member)
         } finally {
-            // Always reset the flag, even if a call above throws
+            // Reset the force flag that was set to true above.
             refitTab.refitPanel.safeInvoke(METHOD_SET_FORCE_SET_MEMBER_NEXT_CALL, false)
         }
         refitTab.syncWithCurrentVariant()
@@ -161,8 +161,7 @@ internal object SKR_RefitTabHullSwitcher {
         val currentHull = variant.hullSpec
 
         for (slot in currentHull.allWeaponSlotsCopy) {
-            // Built-in and decorative weapons never came from cargo, so they must not go back to it.
-            if (slot.isBuiltIn || slot.isDecorative) {
+            if (slot.isBuiltIn || slot.isDecorative) { // Don't put built ins or decorative weapons into cargo.
                 variant.clearSlot(slot.id)
                 continue
             }
