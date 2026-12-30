@@ -37,6 +37,7 @@
 		"WS0025": "SKR_Xhalligan_rightTail_p",
 	},
     "systemId":"burndrive",
+    "suppliesToRecover":24,
     "weaponSlotChanges":{
         "WS0007":{
 			"type": "BALLISTIC",

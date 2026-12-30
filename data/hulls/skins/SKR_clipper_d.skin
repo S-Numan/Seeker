@@ -11,6 +11,7 @@
     "parts/dmod":12,
     "restoreToBaseHull":true,
     "spriteName":"graphics/SEEKER/ships/hidden/SKR_clipper(D).png",
+    "suppliesToRecover":34,
     "removeWeaponSlots":["TURRET"],
     "removeEngineSlots":[],
     "removeBuiltInMods":[

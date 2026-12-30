@@ -24,6 +24,9 @@ SEEKER
   - . Inaccuracy increased to 2.8f from 2.5f
   - Ravager shield arc reduction on hit changed into emp shield pierce on hit.
   - Remove CR per use penalty for the time splitter.
+  - Clipper (D) dp changed to 34 (from 36)
+  - Halligan (P) dp changed to 24 (from 26)
+  - Tumbleweed (P) dp changed from 19 (from 21)
   - Added ship system tags such as offensive, defensive, and movement to every relevant system in the mod.
   - Other minor bug-fixes of less note.
 

@@ -17,6 +17,7 @@
     "builtInMods":[],
     "builtInWeapons":{},
     "systemId":"flarelauncher",
+    "suppliesToRecover":19,
     "weaponSlotChanges":{
         "WS0001":{
             "type": "BALLISTIC"
