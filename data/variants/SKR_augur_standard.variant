@@ -5,7 +5,7 @@
     "goalVariant": true,
     "hullId": "SKR_augur",
     "hullMods": [
-        "missleracks",
+        "missile_autoloader",
         "advancedshieldemitter",
         "magazines"
     ],

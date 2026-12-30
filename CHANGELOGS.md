@@ -6,6 +6,7 @@ SEEKER
   - Siegfried hull:
   - . Hull-mod changes which switch the ship itself to a different variant now no longer require switching from the refit screen, they now apply right away.
   - . Hull-mod changes additionally now return removed weapons/wings instead of removing them completely.
+  - Sweeping if minor changes to many variant loadouts and changes to where which are more likely to spawn in where.
   - Allowed the Retiarius, Adze, Malet, and Halligan to spawn in independent fleets.
   - Prevent plague fleets from retreating, ever.
   - Fix incorrect captain rank on the 'SKR_siegfried' bounty.
@@ -23,7 +24,7 @@ SEEKER
   - . Inaccuracy increased to 2.8f from 2.5f
   - Ravager shield arc reduction on hit changed into emp shield pierce on hit.
   - Remove CR per use penalty for the time splitter.
-  - Added ship system tags such as offensive, defensive, and movement.
+  - Added ship system tags such as offensive, defensive, and movement to every relevant system in the mod.
   - Other minor bug-fixes of less note.
 
 0.66

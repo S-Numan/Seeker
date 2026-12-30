@@ -1,12 +1,12 @@
 {
     "displayName": "Standard",
     "fluxCapacitors": 0,
-    "fluxVents": 29,
+    "fluxVents": 27,
     "goalVariant": true,
     "hullId": "SKR_tumbleweed",
     "hullMods": [
+        "targetingunit",
         "magazines",
-        "fluxbreakers"
     ],
     "permaMods": [],
     "sMods": [],

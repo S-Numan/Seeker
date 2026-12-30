@@ -1,10 +1,10 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 5,
+    "fluxCapacitors": 0,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "SKR_bullhorn",
-    "hullMods": ["converted_hangar"],
+    "hullMods": ["targetingunit", "converted_hangar"],
     "permaMods": [],
     "sMods": [],
     "variantId": "SKR_bullhorn_support",

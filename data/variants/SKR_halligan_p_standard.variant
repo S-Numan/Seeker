@@ -4,7 +4,7 @@
     "fluxVents": 27,
     "goalVariant": true,
     "hullId": "SKR_halligan_pirate",
-    "hullMods": ["fluxbreakers"],
+    "hullMods": ["targetingunit"],
     "permaMods": [],
     "sMods": [],
     "variantId": "SKR_halligan_p_standard",
@@ -35,8 +35,8 @@
             "weapons": {
                 "WS0005": "heavyac",
                 "WS0006": "heavyac",
-                "WS0015": "railgun",
-                "WS0016": "railgun"
+                "WS0015": "lightac",
+                "WS0016": "lightac"
             }
         },
         {

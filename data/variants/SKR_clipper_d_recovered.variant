@@ -1,7 +1,7 @@
 {
     "displayName": "Cartographer",
     "fluxCapacitors": 0,
-    "fluxVents": 11,
+    "fluxVents": 10,
     "goalVariant": true,
     "hullId": "SKR_clipper_d",
     "hullMods": ["unstable_injector"],

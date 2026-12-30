@@ -1,7 +1,7 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 0,
-    "fluxVents": 8,
+    "fluxCapacitors": 4,
+    "fluxVents": 4,
     "goalVariant": true,
     "hullId": "SKR_adze",
     "hullMods": ["safetyoverrides"],

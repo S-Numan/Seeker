@@ -1,7 +1,7 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 3,
-    "fluxVents": 10,
+    "fluxCapacitors": 10,
+    "fluxVents": 3,
     "goalVariant": true,
     "hullId": "SKR_malet_pather",
     "hullMods": [

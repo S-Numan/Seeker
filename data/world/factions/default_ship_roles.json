@@ -1,6 +1,20 @@
 {
+	# should be a copy of "combatSmall", minus variants that are annoying to fight in low numbers
+	# for example, no Hyperions or fast beam-based kiting loadouts, or ships with damper field
+    "combatSmallForSmallFleet":{
+            "SKR_malet_standard":3,
+            "SKR_malet_support":3,
+            "SKR_malet_assault":2,
+            "SKR_malet_outdated":2,
+            "SKR_malet_p_standard":3,
+            "SKR_malet_p_support":3,
+            "SKR_malet_p_assault":2,
+            "SKR_malet_p_outdated":2,
+            "SKR_malet_lp_standard":3,
+            "SKR_malet_lp_assault":2,
+            "SKR_malet_lp_outdated":2,
+    },
 	"combatSmall":{
-            "SKR_hedone_deluxe":3,
             "SKR_hedone_dreamcaster":3,
             "SKR_hedone_premium":3,
             "SKR_hedone_razorback":1,
@@ -14,7 +28,6 @@
             "SKR_malet_p_assault":2,
             "SKR_malet_p_outdated":2,
             "SKR_malet_lp_standard":3,
-            "SKR_malet_lp_support":3,
             "SKR_malet_lp_assault":2,
             "SKR_malet_lp_outdated":2,
 
@@ -43,7 +56,7 @@
             "SKR_aethernium_support":3,
 
             "SKR_marksman_support":3,
-            "SKR_marksman_striker":2,
+            "SKR_marksman_striker":1,
             "SKR_marksman_combat":3,
             "SKR_marksman_bomber":2,
 
@@ -60,10 +73,10 @@
             "SKR_adze_p_support":3,
             "SKR_adze_p_assault":2,
             "SKR_adze_p_outdated":2,
-            "SKR_adze_lp_standard":3,
-            "SKR_adze_lp_support":3,
-            "SKR_adze_lp_assault":2,
-            "SKR_adze_lp_outdated":2,
+            "SKR_adze_lp_standard":2,
+            "SKR_adze_lp_support":1,
+            "SKR_adze_lp_assault":4,
+            "SKR_adze_lp_outdated":3,
 
 			"SKR_cultist_assault":1,
 			"SKR_cultist_support":3,
@@ -83,7 +96,7 @@
             "SKR_bullhorn_standard":2,
             "SKR_bullhorn_standoff":1,
             "SKR_bullhorn_assault":1,
-            "SKR_bullhorn_support":2,
+            "SKR_bullhorn_support":1,
 
             "SKR_tumbleweed_assault":2,
             "SKR_tumbleweed_combat":2,
@@ -97,16 +110,15 @@
 
             "SKR_halligan_standard":3,
             "SKR_halligan_support":3,
-            "SKR_halligan_assault":2,
             "SKR_halligan_outdated":2,
             "SKR_halligan_p_standard":3,
             "SKR_halligan_p_support":3,
             "SKR_halligan_p_assault":2,
             "SKR_halligan_p_outdated":2,
-            "SKR_halligan_lp_standard":3,
-            "SKR_halligan_lp_support":3,
-            "SKR_halligan_lp_assault":2,
-            "SKR_halligan_lp_outdated":2,
+            "SKR_halligan_lp_standard":2,
+            "SKR_halligan_lp_support":1,
+            "SKR_halligan_lp_assault":4,
+            "SKR_halligan_lp_outdated":3,
 
 
 			"SKR_zealot_assault":1,

@@ -1,6 +1,6 @@
 {
     "displayName": "Premium",
-    "fluxCapacitors": 7,
+    "fluxCapacitors": 9,
     "fluxVents": 10,
     "goalVariant": true,
     "hullId": "SKR_hedone",

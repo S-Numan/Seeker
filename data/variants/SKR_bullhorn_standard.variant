@@ -1,10 +1,10 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 25,
+    "fluxCapacitors": 16,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "SKR_bullhorn",
-    "hullMods": ["fluxbreakers"],
+    "hullMods": ["targetingunit", "fluxbreakers"],
     "permaMods": [],
     "variantId": "SKR_bullhorn_standard",
     "weaponGroups": [

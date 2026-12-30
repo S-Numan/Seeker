@@ -7,7 +7,7 @@
     "hullMods": [
         "hardened_subsystems",
         "fluxbreakers",
-        "missleracks"
+        "missile_autoloader"
     ],
     "permaMods": [],
     "sMods": [],

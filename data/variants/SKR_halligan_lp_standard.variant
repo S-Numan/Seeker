@@ -1,6 +1,6 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 9,
+    "fluxCapacitors": 19,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "SKR_halligan_pather",
@@ -35,8 +35,8 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0003": "SKR_minigun",
-                "WS0004": "SKR_minigun"
+                "WS0003": "shredder",
+                "WS0004": "shredder"
             }
         },
         {

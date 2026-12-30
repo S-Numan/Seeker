@@ -1,7 +1,7 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 0,
-    "fluxVents": 27,
+    "fluxCapacitors": 9,
+    "fluxVents": 30,
     "goalVariant": true,
     "hullId": "SKR_halligan",
     "hullMods": ["targetingunit"],
