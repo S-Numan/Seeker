@@ -21,6 +21,7 @@ SEEKER
   - . Range reduced from 1250 to 1200
   - . Sound effect volume slightly reduced.
   - . Inaccuracy increased to 2.8f from 2.5f
+  - Ravager shield arc reduction on hit changed into emp shield pierce on hit.
   - Remove CR per use penalty for the time splitter.
   - Added ship system tags such as offensive, defensive, and movement.
   - Other minor bug-fixes of less note.
