@@ -134,8 +134,7 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
                         noTargetTimer = 0f;
                         warpState = WarpState.TELEGRAPHING;
                     } else {
-                        // retry next frame, but keep track of how long we've been stuck so
-                        // we don't wait forever on a target the fleet can't get eyes on
+                        // retry next frame, but keep track of how long we've been stuck to avoid waiting forever
                         noTargetTimer += amount;
                         warpState = WarpState.SEARCHING;
                     }
@@ -195,8 +194,6 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
     private void freeze(ShipAPI ship){
         var stats = ship.getMutableStats();
 
-        // Ideally collision would be disabled, but it causes invincibility issues in some cases, even if waiting a tick before and after disabling/enabling.
-
         stats.getMaxSpeed().modifyMult(ID, 0);
         stats.getAcceleration().modifyMult(ID, 0);
         stats.getDeceleration().modifyMult(ID, 0);
@@ -255,8 +252,7 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
 
         unfreeze(ship);
 
-        // Face the target (the enemies) on arrival where we have one; otherwise fall back to
-        // facing along the direction of travel, e.g. for the no-target fallback warp-in.
+        // Face the target (the enemies) on arrival if there is one; otherwise fall back to facing along the direction of travel.
         float facing = (target != null && target.isAlive()) ? VectorUtils.getAngle(warpTo, target.getLocation()) :
                 VectorUtils.getAngle(ship.getLocation(), warpTo);
 
@@ -307,9 +303,8 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
     }
 
     /*
-    Returns a warp-in point near the ship's own fleet (biased toward the target), so reinforcements
-    land next to their allies instead of isolated ahead of the target.
-    Returns null while we're still waiting on a valid opportunity to warp in (unless forceSpawn is true).
+        Returns a warp-in point near the ship's own fleet (biased toward the target), so reinforcements land next to their allies instead of isolated ahead of the target.
+        Returns null while still waiting on a valid opportunity to warp in (unless forceSpawn is true).
     */
     private Vector2f findWarpLocation(CombatEngineAPI engine, ShipAPI target, boolean forceSpawn){
 
@@ -328,9 +323,8 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
         boolean soloDeployment = shipOrFleet <= 1;
         boolean canSeeTarget = CombatUtils.isVisibleToSide(target, 1 /*enemy side*/);
 
-        //fleet deployment normally waits for a scout to get eyes on the target; solo deployment never
-        //needed this. forceSpawn lets a fleet that's been waiting too long (e.g. player is hanging back
-        //out of detection range) go ahead anyway instead of stalling forever.
+        //fleet deployment normally waits for a scout to get eyes on the target; solo deployment never needed this.
+        // forceSpawn lets a fleet that's been waiting too long (e.g. player is hanging back out of detection range) go ahead anyway instead of not warping in forever.
         if (!forceSpawn && !soloDeployment && !canSeeTarget){
             return null;
         }
@@ -346,7 +340,7 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
             return pos;
         }
 
-        // No friendlies deployed yet (first ship in) - fall back to the old ahead-of-target placement.
+        // No friendlies deployed; fall back to the old ahead-of-target placement.
         if (forceSpawn || target.getLocation().y >= 0 - engine.getTotalElapsedTime(false)*20){ // wait for the target to move further that the middle of the map
             return new Vector2f(target.getLocation().x + MathUtils.getRandomNumberInRange(-500, 500), target.getLocation().y + MathUtils.getRandomNumberInRange(2600, 3000));
         }
@@ -354,9 +348,8 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
     }
 
     /*
-    Places the spawn point just behind the frontmost ally, biased toward the target, within a narrow cone -
-    so the arrival lands roughly with the front of the formation,
-    facing the enemy line.
+    Gets the point just behind the frontmost ally, biased toward the target within a narrow cone.
+    This should make the warp in roughly occur near the front of the formation facing the enemy.
     */
     private Vector2f pickSpawnAtFormationFront(ShipAPI frontShip, ShipAPI target){
         float angleToTarget = VectorUtils.getAngle(frontShip.getLocation(), target.getLocation());
@@ -365,11 +358,6 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
         return MathUtils.getPoint(frontShip.getLocation(), dist, angle);
     }
 
-    /*
-    Returns this ship's already-deployed, living, non-fighter ally that's closest to the target -
-    i.e. the front of the formation, the side facing the enemy. Returns null if there are no such
-    allies (e.g. this is the first ship warping in).
-    */
     private ShipAPI getFrontmostFriendlyShip(CombatEngineAPI engine, ShipAPI target){
         List<ShipAPI> friendlies = collectFriendlyShips(engine);
         if (friendlies.isEmpty()) return null;
@@ -387,9 +375,6 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
         return front;
     }
 
-    /*
-    Returns this ship's already-deployed, living, non-fighter allies.
-    */
     private List<ShipAPI> collectFriendlyShips(CombatEngineAPI engine){
         List<ShipAPI> friendlies = new ArrayList<>();
 
@@ -403,7 +388,10 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
     }
 
     /*
-    Returns the player ship if deployed on the requested side, or a random ship of the largest class, or null if there is nobody alive on the map
+        Returns:
+         The player ship if deployed on the requested side.
+         Or a random ship of the largest class if not.
+         Or null if there is nobody alive on the map
     */
     private ShipAPI findSuitableTarget(CombatEngineAPI engine, FleetSide side){
         //Skip if there are no ship to find
